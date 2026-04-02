@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sadia ❤️</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: #0d0d0d;
+            color: white;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Floating Hearts Background */
+        .bg-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 40px 20px;
+            text-align: center;
+            max-width: 400px;
+            width: 85%;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+
+        h1 { font-weight: 300; letter-spacing: 2px; margin-bottom: 15px; }
+        p { color: rgba(255, 255, 255, 0.8); line-height: 1.6; font-size: 0.95rem; }
+
+        .input-field {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 15px;
+            color: white;
+            width: 80%;
+            margin: 25px 0;
+            text-align: center;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-field:focus { border-color: #ff4d4d; background: rgba(255, 255, 255, 0.1); }
+
+        .btn-action {
+            background: linear-gradient(45deg, #ff4d4d, #ff8e53);
+            color: white;
+            border: none;
+            padding: 15px 45px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-action:hover { transform: scale(1.05); box-shadow: 0 10px 25px rgba(255, 77, 77, 0.4); }
+
+        #stage-2, #final-message { display: none; }
+
+        .shake { animation: shake 0.5s; }
+        @keyframes shake {
+            0%, 100% {transform: translateX(0);}
+            25% {transform: translateX(-8px);}
+            75% {transform: translateX(8px);}
+        }
+
+        #typewriter { font-size: 1.3rem; line-height: 1.6; min-height: 120px; color: #fff; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-hearts" id="heart-bg"></div>
+
+    <div id="stage-1" class="glass-card">
+        <h1>Hey, Sadia.</h1>
+        <p>I built a little digital world just for you. It's locked for everyone else... but you have the key.</p>
+        <button class="btn-action" onclick="nextStage()">Enter My World</button>
+    </div>
+
+    <div id="stage-2" class="glass-card">
+        <h1>The Secret Key</h1>
+        <p>What is that one secret word or nickname that only we use?</p>
+        <input type="text" id="answer" class="input-field" placeholder="Enter the secret word...">
+        <br>
+        <button class="btn-action" onclick="checkAnswer()">Unlock for Sadia</button>
+        <p id="error" style="color: #ff4d4d; margin-top: 15px; font-size: 0.85rem;"></p>
+    </div>
+
+    <div id="final-message" class="glass-card">
+        <div id="typewriter"></div>
+        <div style="margin-top: 30px; font-size: 1.5rem; animation: pulse 2s infinite;">❤️</div>
+    </div>
+
+    <script>
+        // 1. CHOOSE YOUR SECRET WORD HERE (lowercase)
+        const secretWord = "vaccine"; // Change 'piku' to your actual nickname/word
+
+        function nextStage() {
+            document.getElementById('stage-1').style.display = 'none';
+            document.getElementById('stage-2').style.display = 'block';
+        }
+
+        function checkAnswer() {
+            const val = document.getElementById('answer').value.toLowerCase().trim();
+            const card = document.querySelector('#stage-2');
+            
+            if(val === secretWord) { 
+                card.style.display = 'none';
+                document.getElementById('final-message').style.display = 'block';
+                startTypewriter();
+            } else {
+                card.classList.add('shake');
+                document.getElementById('error').innerText = "That's not it, Sadia! Try the secret name.";
+                setTimeout(() => card.classList.remove('shake'), 500);
+            }
+        }
+
+        function startTypewriter() {
+            // 2. WRITE YOUR MESSAGE FOR SADIA HERE
+            const text = "Sadia, You know one thing? You are my everything :)!";
+            
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    document.getElementById("typewriter").innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 50); 
+                }
+            }
+            type();
+        }
+
+        // Floating Hearts Logic
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'absolute';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.opacity = Math.random();
+            heart.style.transition = `transform ${Math.random() * 3 + 2}s linear, opacity 2s`;
+            document.getElementById('heart-bg').appendChild(heart);
+
+            setTimeout(() => {
+                heart.style.transform = `translateY(-110vh) rotate(${Math.random() * 360}deg)`;
+                heart.style.opacity = '0';
+            }, 100);
+
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
